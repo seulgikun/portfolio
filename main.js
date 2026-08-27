@@ -1,6 +1,6 @@
-// TODO: Replace with your Supabase Project URL and Anon Key
-const supabaseUrl = 'https://your-project-id.supabase.co';
-const supabaseKey = 'bznasvgacihtxykwzkxx';
+// Supabase credentials
+const supabaseUrl = 'https://bznasvgacihtxykwzkxx.supabase.co';
+const supabaseKey = 'sb_publishable_UDQK_E89r5YKvbgsXsi94g_rS0H86oG'; // paste full key here
 const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 // Check which page we are on
