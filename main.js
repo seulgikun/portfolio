@@ -1,6 +1,6 @@
 // Supabase credentials
 const supabaseUrl = 'https://bznasvgacihtxykwzkxx.supabase.co';
-const supabaseKey = 'sb_publishable_UDQK_E89r5YKvbgsXsi94g_rS0H86oG'; // paste full key here
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ6bmFzdmdhY2lodHh5a3d6a3h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4NDYyMzcsImV4cCI6MjEwMzQyMjIzN30.s_XCigUxHHG-9fTQQ0Pie6uU583lpcUkS3-ncsUzMw0'; // paste full key here
 const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 // Check which page we are on
