@@ -268,7 +268,7 @@
 <span class="material-symbols-outlined text-secondary">add_circle</span>
                     Upload New Asset
                 </h3>
-<form class="flex flex-col gap-6">
+<form id="upload-form" class="flex flex-col gap-6">
 <!-- Title Input -->
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2">Title</label>
@@ -290,10 +290,11 @@
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2">Upload File or URL</label>
 <div class="border border-dashed border-outline-variant rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer bg-surface-container-low group relative">
-<input type="file" id="file-upload" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*,video/*" />
+<input type="file" id="file-upload" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/mov,video/avi,video/mkv" />
 <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors text-3xl mb-2">cloud_upload</span>
 <p class="font-body-md text-body-md text-on-surface-variant">Drag and drop, or <span class="text-primary underline">browse</span></p>
 </div>
+<p id="file-name-display" class="mt-2 text-xs text-on-surface-variant font-mono truncate hidden"></p>
 <div class="mt-3 flex items-center gap-2">
 <span class="text-outline-variant font-label-md text-label-md">OR</span>
 <input class="flex-1 admin-input border-t-0 border-l-0 border-r-0 py-2 px-1 focus:ring-0 text-sm" placeholder="https://" type="text"/>

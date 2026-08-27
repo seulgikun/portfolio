@@ -39,10 +39,44 @@ async function setupAdminDashboard() {
     const descInput = document.getElementById('asset-desc');
     const submitBtn = document.getElementById('submit-btn');
     const tableBody = document.getElementById('assets-table-body');
+    const fileNameDisplay = document.getElementById('file-name-display');
 
     let selectedType = 'Image';
 
-    // Handle type selection
+    // Show selected filename and auto-detect type
+    fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0];
+        if (file) {
+            fileNameDisplay.textContent = '📎 ' + file.name;
+            fileNameDisplay.classList.remove('hidden');
+            // Auto-switch type toggle based on file
+            if (file.type.startsWith('video/')) {
+                typeButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    b.classList.add('text-on-surface-variant');
+                });
+                const videoBtn = document.querySelector('[data-type="Video"]');
+                if (videoBtn) {
+                    videoBtn.classList.remove('text-on-surface-variant');
+                    videoBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+                }
+                selectedType = 'Video';
+            } else {
+                typeButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    b.classList.add('text-on-surface-variant');
+                });
+                const imageBtn = document.querySelector('[data-type="Image"]');
+                if (imageBtn) {
+                    imageBtn.classList.remove('text-on-surface-variant');
+                    imageBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+                }
+                selectedType = 'Image';
+            }
+        }
+    });
+
+    // Handle type selection manually
     typeButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
             typeButtons.forEach(b => {
